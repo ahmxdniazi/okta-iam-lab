@@ -1,0 +1,158 @@
+<svg viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0E1A"/>
+      <stop offset="50%" style="stop-color:#0D1B3E"/>
+      <stop offset="100%" style="stop-color:#091226"/>
+    </linearGradient>
+    <!-- Blue glow -->
+    <radialGradient id="glowBlue" cx="30%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#007DC1;stop-opacity:0.35"/>
+      <stop offset="100%" style="stop-color:#007DC1;stop-opacity:0"/>
+    </radialGradient>
+    <!-- Orange glow -->
+    <radialGradient id="glowOrange" cx="75%" cy="50%" r="45%">
+      <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:0.2"/>
+      <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:0"/>
+    </radialGradient>
+    <!-- Shimmer line gradient -->
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#007DC1;stop-opacity:0"/>
+      <stop offset="30%" style="stop-color:#007DC1;stop-opacity:1"/>
+      <stop offset="70%" style="stop-color:#00C2FF;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:0"/>
+    </linearGradient>
+    <!-- Grid pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a2744" stroke-width="0.5"/>
+    </pattern>
+    <!-- Shield clip path -->
+    <clipPath id="shieldClip">
+      <path d="M600 20 L680 50 L680 140 Q680 200 600 230 Q520 200 520 140 L520 50 Z"/>
+    </clipPath>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="340" fill="url(#bgGrad)"/>
+  <rect width="1200" height="340" fill="url(#glowBlue)"/>
+  <rect width="1200" height="340" fill="url(#glowOrange)"/>
+  <rect width="1200" height="340" fill="url(#grid)" opacity="0.4"/>
+
+  <!-- Decorative circles (data nodes) -->
+  <circle cx="80" cy="60" r="3" fill="#007DC1" opacity="0.6"/>
+  <circle cx="140" cy="90" r="2" fill="#00C2FF" opacity="0.5"/>
+  <circle cx="60" cy="140" r="4" fill="#007DC1" opacity="0.4"/>
+  <circle cx="200" cy="50" r="2" fill="#FF6B35" opacity="0.5"/>
+  <circle cx="1100" cy="80" r="3" fill="#007DC1" opacity="0.6"/>
+  <circle cx="1050" cy="120" r="2" fill="#00C2FF" opacity="0.4"/>
+  <circle cx="1130" cy="200" r="4" fill="#FF6B35" opacity="0.3"/>
+  <circle cx="1000" cy="60" r="2" fill="#007DC1" opacity="0.5"/>
+
+  <!-- Connection lines between nodes -->
+  <line x1="80" y1="60" x2="140" y2="90" stroke="#007DC1" stroke-width="0.5" opacity="0.4"/>
+  <line x1="140" y1="90" x2="60" y2="140" stroke="#007DC1" stroke-width="0.5" opacity="0.4"/>
+  <line x1="80" y1="60" x2="200" y2="50" stroke="#007DC1" stroke-width="0.5" opacity="0.3"/>
+  <line x1="1100" y1="80" x2="1050" y2="120" stroke="#007DC1" stroke-width="0.5" opacity="0.4"/>
+  <line x1="1050" y1="120" x2="1130" y2="200" stroke="#007DC1" stroke-width="0.5" opacity="0.3"/>
+  <line x1="1100" y1="80" x2="1000" y2="60" stroke="#007DC1" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Central shield icon -->
+  <g transform="translate(100, 105)" filter="url(#softGlow)">
+    <!-- Shield shape -->
+    <path d="M50 0 L100 18 L100 60 Q100 95 50 112 Q0 95 0 60 L0 18 Z" 
+          fill="none" stroke="#007DC1" stroke-width="1.5" opacity="0.8"/>
+    <path d="M50 0 L100 18 L100 60 Q100 95 50 112 Q0 95 0 60 L0 18 Z" 
+          fill="#007DC1" opacity="0.08"/>
+    <!-- Lock icon inside shield -->
+    <rect x="30" y="48" width="40" height="30" rx="3" fill="none" stroke="#00C2FF" stroke-width="1.5"/>
+    <path d="M36 48 L36 38 Q36 28 50 28 Q64 28 64 38 L64 48" fill="none" stroke="#00C2FF" stroke-width="1.5"/>
+    <circle cx="50" cy="63" r="4" fill="#00C2FF" opacity="0.9"/>
+    <line x1="50" y1="67" x2="50" y2="72" stroke="#00C2FF" stroke-width="1.5"/>
+  </g>
+
+  <!-- Right side - key icon -->
+  <g transform="translate(970, 120)" filter="url(#softGlow)" opacity="0.7">
+    <circle cx="30" cy="30" r="20" fill="none" stroke="#FF6B35" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="10" fill="none" stroke="#FF6B35" stroke-width="1"/>
+    <line x1="50" y1="30" x2="80" y2="30" stroke="#FF6B35" stroke-width="1.5"/>
+    <line x1="70" y1="30" x2="70" y2="42" stroke="#FF6B35" stroke-width="1.5"/>
+    <line x1="80" y1="30" x2="80" y2="42" stroke="#FF6B35" stroke-width="1.5"/>
+  </g>
+
+  <!-- Horizontal accent line -->
+  <rect x="0" y="296" width="1200" height="1" fill="url(#lineGrad)" opacity="0.7"/>
+
+  <!-- Main Title -->
+  <text x="600" y="128" 
+        font-family="Georgia, 'Times New Roman', serif" 
+        font-size="56" 
+        font-weight="700" 
+        fill="#FFFFFF" 
+        text-anchor="middle" 
+        letter-spacing="2"
+        filter="url(#glow)">Okta IAM Implementation</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="172" 
+        font-family="'Courier New', monospace" 
+        font-size="18" 
+        fill="#007DC1" 
+        text-anchor="middle" 
+        letter-spacing="4">IDENTITY &amp; ACCESS MANAGEMENT</text>
+
+  <!-- Decorative line under subtitle -->
+  <line x1="420" y1="185" x2="780" y2="185" stroke="#007DC1" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- Description text -->
+  <text x="600" y="220" 
+        font-family="Georgia, serif" 
+        font-size="15" 
+        fill="#8BAFD4" 
+        text-anchor="middle">Universal Directory · User Lifecycle · Group-Based Access · Custom Attributes</text>
+
+  <!-- Badges row -->
+  <!-- Badge 1: Users -->
+  <rect x="330" y="248" width="120" height="30" rx="15" fill="#007DC1" opacity="0.15" stroke="#007DC1" stroke-width="0.8"/>
+  <text x="390" y="268" font-family="'Courier New', monospace" font-size="12" fill="#00C2FF" text-anchor="middle">👤 6 Users</text>
+
+  <!-- Badge 2: Groups -->
+  <rect x="470" y="248" width="120" height="30" rx="15" fill="#FF6B35" opacity="0.12" stroke="#FF6B35" stroke-width="0.8"/>
+  <text x="530" y="268" font-family="'Courier New', monospace" font-size="12" fill="#FF9A70" text-anchor="middle">🗂️ 5 Groups</text>
+
+  <!-- Badge 3: Custom Attrs -->
+  <rect x="610" y="248" width="160" height="30" rx="15" fill="#6C63FF" opacity="0.15" stroke="#6C63FF" stroke-width="0.8"/>
+  <text x="690" y="268" font-family="'Courier New', monospace" font-size="12" fill="#A89DFF" text-anchor="middle">⚙️ 2 Custom Attrs</text>
+
+  <!-- Badge 4: Okta version -->
+  <rect x="790" y="248" width="100" height="30" rx="15" fill="#00C853" opacity="0.12" stroke="#00C853" stroke-width="0.8"/>
+  <text x="840" y="268" font-family="'Courier New', monospace" font-size="12" fill="#5DEFA0" text-anchor="middle">v2026.04.2E</text>
+
+  <!-- Bottom label -->
+  <text x="600" y="320" 
+        font-family="Georgia, serif" 
+        font-size="13" 
+        fill="#3A5070" 
+        text-anchor="middle">Muhammad Ahmad · IAM Analyst Portfolio · 2026</text>
+
+  <!-- Top-right corner accent lines -->
+  <line x1="1150" y1="0" x2="1200" y2="50" stroke="#007DC1" stroke-width="0.5" opacity="0.4"/>
+  <line x1="1170" y1="0" x2="1200" y2="30" stroke="#007DC1" stroke-width="0.5" opacity="0.3"/>
+  <!-- Top-left corner accent lines -->
+  <line x1="50" y1="0" x2="0" y2="50" stroke="#FF6B35" stroke-width="0.5" opacity="0.3"/>
+  <line x1="30" y1="0" x2="0" y2="30" stroke="#FF6B35" stroke-width="0.5" opacity="0.2"/>
+</svg>
